@@ -1,0 +1,4 @@
+downloads/
+uat-frontend/node_modules/
+uat-frontend/dist/
+uat-backend/target/

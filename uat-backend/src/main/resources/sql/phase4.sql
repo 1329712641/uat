@@ -1,0 +1,26 @@
+USE uat_platform;
+
+CREATE TABLE IF NOT EXISTS `jira_config` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `project_id` BIGINT NOT NULL UNIQUE,
+  `jira_server_url` VARCHAR(500) NOT NULL,
+  `jira_project_key` VARCHAR(50) NOT NULL,
+  `api_token` VARCHAR(500) NOT NULL,
+  `username` VARCHAR(200) NOT NULL,
+  `enabled` TINYINT NOT NULL DEFAULT 1,
+  `sync_interval` INT NOT NULL DEFAULT 5,
+  `last_sync_at` DATETIME DEFAULT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB COMMENT='jira config';
+
+CREATE TABLE IF NOT EXISTS `jira_mapping` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `issue_id` BIGINT NOT NULL UNIQUE,
+  `jira_issue_key` VARCHAR(100) NOT NULL,
+  `jira_issue_id` VARCHAR(100) NOT NULL,
+  `last_synced_at` DATETIME DEFAULT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB COMMENT='jira mapping';

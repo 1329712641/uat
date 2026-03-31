@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: uat-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/uat_platform?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: your_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  mail:
+    host: smtp.example.com
+    port: 465
+    username: no-reply@example.com
+    password: your_email_password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket: uat-files
+
+jwt:
+  secret: your-256-bit-secret-key-here-must-be-long-enough
+  expiration: 86400000
+
+server:
+  port: 8080

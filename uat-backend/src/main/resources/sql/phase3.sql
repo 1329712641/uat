@@ -1,0 +1,57 @@
+USE uat_platform;
+
+CREATE TABLE IF NOT EXISTS `issue` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `project_id` BIGINT NOT NULL,
+  `issue_type` VARCHAR(30) NOT NULL,
+  `source` VARCHAR(30) NOT NULL,
+  `title` VARCHAR(200) NOT NULL,
+  `description` TEXT DEFAULT NULL,
+  `priority` VARCHAR(20) NOT NULL DEFAULT 'MEDIUM',
+  `status` VARCHAR(30) NOT NULL DEFAULT 'PENDING_REVIEW',
+  `module_name` VARCHAR(100) DEFAULT NULL,
+  `req_doc_ref` VARCHAR(200) DEFAULT NULL,
+  `test_case_id` BIGINT DEFAULT NULL,
+  `reproduce_steps` TEXT DEFAULT NULL,
+  `env_info` VARCHAR(500) DEFAULT NULL,
+  `fix_description` TEXT DEFAULT NULL,
+  `reject_reason` TEXT DEFAULT NULL,
+  `req_change_doc` VARCHAR(500) DEFAULT NULL,
+  `assignee_id` BIGINT DEFAULT NULL,
+  `reporter_id` BIGINT NOT NULL,
+  `jira_issue_key` VARCHAR(100) DEFAULT NULL,
+  `deleted` TINYINT NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB COMMENT='issues';
+
+CREATE TABLE IF NOT EXISTS `issue_comment` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `issue_id` BIGINT NOT NULL,
+  `content` TEXT NOT NULL,
+  `author_id` BIGINT NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB COMMENT='issue comments';
+
+CREATE TABLE IF NOT EXISTS `issue_attachment` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `issue_id` BIGINT NOT NULL,
+  `file_name` VARCHAR(200) NOT NULL,
+  `file_path` VARCHAR(500) NOT NULL,
+  `uploaded_by` BIGINT NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB COMMENT='issue attachments';
+
+CREATE TABLE IF NOT EXISTS `issue_status_history` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `issue_id` BIGINT NOT NULL,
+  `from_status` VARCHAR(30) DEFAULT NULL,
+  `to_status` VARCHAR(30) NOT NULL,
+  `remark` VARCHAR(500) DEFAULT NULL,
+  `operator_id` BIGINT NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB COMMENT='issue status history';
